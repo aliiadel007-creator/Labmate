@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LabMate — Engineering tools, on demand</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#06121e;--panel:#11243a;--panel2:#0d1b2d;--line:#243a52;--tx:#f4f7fb;--mut:#a6b5c8;--dim:#8497ae;--teal:#42e0c3;--blue:#7591ff;--amber:#ffc66d;--red:#ff8a8a;--tealbg:#173f43;--bluebg:#202e57;--amberbg:#3b3020;--redbg:#431f27;--ink:#06121e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3f8;--panel:#fff;--panel2:#f3f7fb;--line:#d3dde8;--tx:#0b1b2b;--mut:#43566b;--dim:#5d7087;--teal:#0f8f7a;--blue:#3a55d6;--amber:#9a6200;--red:#b3261e;--tealbg:#d9f3ee;--bluebg:#e2e8ff;--amberbg:#fbeccd;--redbg:#fbdcdc;--ink:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef3f8;--panel:#fff;--panel2:#f3f7fb;--line:#d3dde8;--tx:#0b1b2b;--mut:#43566b;--dim:#5d7087;--teal:#0f8f7a;--blue:#3a55d6;--amber:#9a6200;--red:#b3261e;--tealbg:#d9f3ee;--bluebg:#e2e8ff;--amberbg:#fbeccd;--redbg:#fbdcdc;--ink:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}html,body{height:100%}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;font-size:15px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo i{width:34px;height:34px;border-radius:10px;background:var(--teal);color:var(--ink);display:grid;place-items:center;font-style:normal}
+.logo small{display:block;font-size:8px;letter-spacing:.14em;color:var(--mut);font-weight:600}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--mut);border:1px solid transparent;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--tealbg);color:var(--teal);border-color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{flex:1;padding:clamp(16px,3vw,32px) clamp(16px,4vw,40px);max-width:1180px;width:100%;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1}h2{font-size:20px;margin-bottom:12px}
+.sub{color:var(--mut);margin:8px 0 22px;max-width:680px;line-height:1.5}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:99px}
+.t{color:var(--teal);background:var(--tealbg)}.b{color:var(--blue);background:var(--bluebg)}.a{color:var(--amber);background:var(--amberbg)}.r{color:var(--red);background:var(--redbg)}
+.kit h3{margin:12px 0 6px;font-size:18px}.kit p{color:var(--mut);font-size:13px;line-height:1.5}
+.price{font-size:22px;font-weight:800;margin-top:12px}.price small{font-size:12px;color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--teal);color:var(--ink);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+input,select{width:100%;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.filters{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.filters input{max-width:280px}.filters select{max-width:200px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.form{grid-template-columns:1fr}}
+.sum{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}.sum div{display:flex;justify-content:space-between;padding:6px 0;color:var(--mut)}.sum .tot{color:var(--tx);font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:22px}.stat b{display:block;font-size:28px;font-weight:800}.stat span{color:var(--mut);font-size:12px}
+.list{display:grid;gap:12px}.bk .code{font-weight:800;letter-spacing:.06em;font-size:17px}.bk p{color:var(--mut);font-size:13px;margin-top:4px}
+.ops{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.ops select{width:auto}
+.note{color:var(--dim);font-size:12px;margin-top:16px;line-height:1.5}
+.ok{background:var(--tealbg);border:1px solid var(--teal);border-radius:12px;padding:16px;margin-bottom:18px}
+.empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+footer{padding:16px clamp(16px,4vw,40px);color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><i>◈</i><div>labmate<small>ENGINEERING TOOL ACCESS</small></div></div>
+ <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>LabMate campus pilot concept · Kits, prices and stock are illustrative testing assumptions · Data is saved in this browser only.</footer>
+<script>
+const KEY='labmate-app-v1';
+const SEED={kits:[
+ {id:'basics',name:'Electronics Basics',cat:'Electronics',price:250,stock:4,items:['Breadboard','Sensors','Jumper wires','Labelled case']},
+ {id:'meas',name:'Measurement Kit',cat:'Measurement',price:150,stock:3,items:['Digital multimeter','Probes','Alligator clips']},
+ {id:'mecha',name:'Mechatronics Starter Kit',cat:'Mechatronics',price:350,stock:3,items:['Microcontroller + breadboard','Sensors + jumper wires','Multimeter + probes','Reusable labelled case']},
+ {id:'solder',name:'Soldering Kit',cat:'Fabrication',price:200,stock:2,items:['Soldering iron','Solder + stand','Safety glasses']}
+],bookings:[],repairs:[]};
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!st.kits)st=JSON.parse(JSON.stringify(SEED));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);const kit=id=>st.kits.find(k=>k.id===id);
+const iso=d=>d.toISOString().slice(0,10);const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const avail=id=>{const k=kit(id);const out=st.bookings.filter(b=>b.kit===id&&(b.status==='booked'||b.status==='picked')).length;const rep=st.repairs.filter(r=>r.kit===id&&!r.fixed).length;return Math.max(0,k.stock-out-rep)};
+const TABS=[['kits','Browse kits'],['my-bookings','My bookings'],['admin','Operator view']];
+let tab='kits',filter={q:'',cat:''},sel=null,last=null;
+function go(t,push=true){tab=t;if(push)location.hash=t;render()}
+function render(){
+ $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-go="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ $('#app').innerHTML=tab==='kits'?viewKits():tab==='book'?viewBook():tab==='my-bookings'?viewMine():viewAdmin();
+ if(tab==='book')sum();
+}
+function viewKits(){
+ const cats=[...new Set(st.kits.map(k=>k.cat))];
+ const ks=st.kits.filter(k=>(!filter.cat||k.cat===filter.cat)&&(k.name+k.items.join()).toLowerCase().includes(filter.q.toLowerCase()));
+ return `<h1>Build more. Buy less.</h1><p class="sub">Book a curated engineering kit for your project window instead of buying every tool outright. Pick up on campus, build, return.</p>
+ <div class="filters"><input id="q" placeholder="Search kits or parts…" value="${esc(filter.q)}" aria-label="Search kits"><select id="cat" aria-label="Category"><option value="">All categories</option>${cats.map(c=>`<option ${filter.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+ ${ks.length?`<div class="grid">${ks.map(k=>{const a=avail(k.id);return `<div class="card kit"><div class="row"><span class="pill b">${k.cat.toUpperCase()}</span><span class="pill ${a?'t':'r'}">${a?a+' AVAILABLE':'ALL RENTED'}</span></div><h3>${esc(k.name)}</h3><p>${k.items.map(esc).join(' • ')}</p><div class="price">EGP ${k.price} <small>/ week</small></div><div style="margin-top:14px"><button class="btn" data-book="${k.id}" ${a?'':'disabled'}>Book this kit</button></div></div>`}).join('')}</div>`:'<div class="empty">No kits match your search.</div>'}`;
+}
+function viewBook(){
+ const k=kit(sel);const today=iso(new Date());
+ return `<button class="ghost" data-go="kits">← Back to kits</button><h1 style="margin-top:16px">Book: ${esc(k.name)}</h1><p class="sub">${k.items.map(esc).join(' • ')}</p>
+ <div class="form"><div class="card"><label for="nm">Full name</label><input id="nm" autocomplete="name"><label for="ph">WhatsApp / phone</label><input id="ph" inputmode="tel" autocomplete="tel"><label for="pd">Pickup date</label><input id="pd" type="date" min="${today}" value="${today}"><label for="wk">Rental length</label><select id="wk">${[1,2,3,4].map(w=>`<option value="${w}">${w} week${w>1?'s':''}</option>`).join('')}</select><p class="note" id="err" style="color:var(--red)"></p></div>
+ <div><div class="sum" id="sum"></div><button class="btn" style="width:100%;margin-top:14px" data-confirm="1">Confirm booking</button><p class="note">Pay at pickup. Please inspect the kit with the operator at handoff and again on return.</p></div></div>`;
+}
+function sum(){const k=kit(sel),w=+$('#wk').value,p=$('#pd').value;$('#sum').innerHTML=`<div><span>Kit</span><span>${esc(k.name)}</span></div><div><span>Fee</span><span>EGP ${k.price} × ${w} wk</span></div><div><span>Pickup</span><span>${p?fmt(p):'—'}</span></div><div><span>Due back</span><span>${p?fmt(addDays(p,w*7)):'—'}</span></div><div class="tot"><span>Total</span><span>EGP ${k.price*w}</span></div>`}
+const STL={booked:['BOOKED','b'],picked:['PICKED UP','a'],returned:['RETURNED','t'],cancelled:['CANCELLED','r']};
+function viewMine(){
+ const bs=[...st.bookings].reverse();
+ return `<h1>My bookings</h1><p class="sub">Show your booking code at the pickup point.</p>
+ ${last?`<div class="ok"><b>Booked!</b> Your code is <span class="code" style="font-weight:800;letter-spacing:.06em">${last}</span>. Bring it to the pickup point on your pickup date.</div>`:''}
+ ${bs.length?`<div class="list">${bs.map(b=>{const s=STL[b.status];return `<div class="card bk"><div class="row"><span class="code">${b.code}</span><span class="pill ${s[1]}">${s[0]}</span></div><p><b style="color:var(--tx)">${esc(kit(b.kit).name)}</b> · ${b.weeks} wk · EGP ${b.total}</p><p>Pickup ${fmt(b.pickup)} → due ${fmt(b.due)} · ${esc(b.name)}</p>${b.status==='booked'?`<div class="ops"><button class="ghost" data-cancel="${b.code}">Cancel booking</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty">No bookings yet. Browse kits to get started.</div>'}`;
+}
+function viewAdmin(){
+ const act=st.bookings.filter(b=>b.status==='picked').length,rev=st.bookings.filter(b=>b.status==='picked'||b.status==='returned').reduce((s,b)=>s+b.total,0);
+ const ret=st.bookings.filter(b=>b.status==='returned'),ontime=ret.length?Math.round(ret.filter(b=>b.returnedOn<=b.due).length/ret.length*100)+'%':'—';
+ const rep=st.repairs.filter(r=>!r.fixed);
+ const todo=st.bookings.filter(b=>b.status==='booked'||b.status==='picked');
+ return `<h1>Operator view</h1><p class="sub">Handle pickups, returns and repairs. Demo only — no login in this concept.</p>
+ <div class="stats"><div class="card stat"><b>${act}</b><span>Active rentals</span></div><div class="card stat"><b>EGP ${rev}</b><span>Revenue (picked up + returned)</span></div><div class="card stat"><b>${ontime}</b><span>On-time returns</span></div><div class="card stat"><b>${rep.length}</b><span>In repair queue</span></div></div>
+ <h2>Pickups &amp; returns</h2>${todo.length?`<div class="list">${todo.map(b=>`<div class="card bk"><div class="row"><span class="code">${b.code}</span><span class="pill ${STL[b.status][1]}">${STL[b.status][0]}</span></div><p><b style="color:var(--tx)">${esc(kit(b.kit).name)}</b> · ${esc(b.name)} · ${esc(b.phone)}</p><p>Pickup ${fmt(b.pickup)} → due ${fmt(b.due)}</p><div class="ops">${b.status==='booked'?`<button class="btn" data-pick="${b.code}">Mark picked up</button>`:`<select id="cd-${b.code}" aria-label="Condition on return"><option value="good">Good — all parts present</option><option value="missing">Missing part</option><option value="damaged">Damaged</option></select><button class="btn" data-ret="${b.code}">Check in return</button>`}</div></div>`).join('')}</div>`:'<div class="empty">Nothing to handle right now.</div>'}
+ <h2 style="margin-top:26px">Repair queue</h2>${rep.length?`<div class="list">${rep.map(r=>`<div class="card bk row"><div><span class="code">${esc(kit(r.kit).name)}</span><p>${esc(r.note)}</p></div><button class="ghost" data-fix="${r.id}">Mark fixed</button></div>`).join('')}</div>`:'<div class="empty">No kits waiting for repair.</div>'}
+ <h2 style="margin-top:26px">Inventory</h2><div class="grid">${st.kits.map(k=>`<div class="card"><b>${esc(k.name)}</b><p class="note" style="margin-top:6px">${avail(k.id)} of ${k.stock} available</p></div>`).join('')}</div>
+ <p class="note"><button class="ghost" data-reset="1">Reset demo data</button></p>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go){last=null;go(d.go)}
+ else if(d.book){sel=d.book;tab='book';location.hash='book-kit';render();scrollTo(0,0)}
+ else if(d.confirm){
+  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),pd=$('#pd').value,w=+$('#wk').value;
+  if(!nm||!ph||!pd){$('#err').textContent='Please fill in your name, phone and pickup date.';return}
+  if(!avail(sel)){$('#err').textContent='Sorry, this kit was just rented out.';return}
+  const code='LM-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  st.bookings.push({code,kit:sel,name:nm,phone:ph,pickup:pd,weeks:w,due:addDays(pd,w*7),total:kit(sel).price*w,status:'booked'});
+  save();last=code;go('my-bookings');
+ }
+ else if(d.cancel){const b=st.bookings.find(x=>x.code===d.cancel);b.status='cancelled';save();render()}
+ else if(d.pick){st.bookings.find(x=>x.code===d.pick).status='picked';save();render()}
+ else if(d.ret){const b=st.bookings.find(x=>x.code===d.ret),c=$('#cd-'+d.ret).value;
+  b.status='returned';b.returnedOn=iso(new Date());
+  if(c!=='good')st.repairs.push({id:Date.now()+'',kit:b.kit,note:(c==='missing'?'Missing part':'Damaged')+' — returned by '+b.name+' ('+b.code+')',fixed:false});
+  save();render()}
+ else if(d.fix){st.repairs.find(r=>r.id===d.fix).fixed=true;save();render()}
+ else if(d.reset){if(confirm('Reset all demo data?')){st=JSON.parse(JSON.stringify(SEED));save();last=null;render()}}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='q'){filter.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(p,p)}
+ if(e.target.id==='wk'||e.target.id==='pd')sum();
+});
+document.addEventListener('change',e=>{if(e.target.id==='cat'){filter.cat=e.target.value;render()}});
+function route(){const h=location.hash.slice(1);if(h==='admin'||h==='my-bookings'||h==='kits')tab=h;else if(h==='book-kit'&&sel)tab='book';else tab='kits';render()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
